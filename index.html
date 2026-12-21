@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토끼의 K-스킬 놀이터</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{--sky:#cfe9ff;--ink:#3b3163;--pink:#ff9ec4;--mint:#aee9cf;--lemon:#ffe58a;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sky);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;text-align:center;word-break:keep-all;overflow-x:hidden}
+h1,h2,button{font-family:"Jua",sans-serif;font-weight:400}
+main{max-width:860px;margin:0 auto;padding:40px 20px 120px}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.15;text-shadow:4px 4px 0 var(--white)}
+.bubble{position:relative;display:inline-block;min-height:64px;max-width:100%;background:var(--white);border:4px solid var(--ink);border-radius:32px;padding:14px 26px;margin:24px 0 20px;font-size:19px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-13px;width:18px;height:18px;background:var(--white);border:solid var(--ink);border-width:0 4px 4px 0;transform:translateX(-50%) rotate(45deg)}
+#bunny{display:block;margin:0 auto;width:210px;background:none;border:0;cursor:pointer}
+#bunny.hop{animation:hop .5s ease}
+@keyframes hop{40%{transform:translateY(-28px) scale(1.04,.97)}75%{transform:translateY(0) scale(1.08,.92)}}
+#ask{font-size:22px;color:var(--ink);background:var(--pink);border:4px solid var(--ink);border-radius:99px;padding:10px 32px;margin-top:8px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+#ask:active{transform:translateY(6px);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:4px dashed var(--ink);outline-offset:6px}
+h2{font-size:30px;margin:64px 0 20px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+li{border:4px solid var(--ink);border-radius:40px 40px 28px 28px;padding:24px 18px}
+li b{display:block;font:400 23px "Jua",sans-serif;margin:6px 0}
+li span{font-size:44px;line-height:1}
+footer{margin-top:64px;font-size:15px}
+a{color:var(--ink)}
+.hill{position:fixed;bottom:-150px;width:80vw;height:220px;border-radius:50%;background:var(--mint);z-index:-1}
+@media(prefers-reduced-motion:reduce){#bunny.hop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>토끼의<br>K-스킬 놀이터</h1>
+  <p class="bubble" id="say" aria-live="polite">안녕! 나를 눌러 봐. 물어볼 거리를 알려 줄게.</p>
+  <button id="bunny" type="button" aria-label="토끼에게 질문 예시 듣기">
+    <svg viewBox="0 0 200 220" aria-hidden="true">
+      <g stroke="#3b3163" stroke-width="5" fill="#fff">
+        <ellipse cx="70" cy="55" rx="23" ry="50" transform="rotate(-10 70 55)"/>
+        <ellipse cx="130" cy="55" rx="23" ry="50" transform="rotate(10 130 55)"/>
+        <ellipse cx="70" cy="55" rx="9" ry="32" transform="rotate(-10 70 55)" fill="#ff9ec4" stroke="none"/>
+        <ellipse cx="130" cy="55" rx="9" ry="32" transform="rotate(10 130 55)" fill="#ff9ec4" stroke="none"/>
+        <ellipse cx="100" cy="142" rx="78" ry="66"/>
+        <ellipse cx="72" cy="206" rx="24" ry="11"/><ellipse cx="128" cy="206" rx="24" ry="11"/>
+      </g>
+      <g fill="#3b3163"><circle cx="72" cy="133" r="8"/><circle cx="128" cy="133" r="8"/></g>
+      <g fill="#fff"><circle cx="75" cy="130" r="2.5"/><circle cx="131" cy="130" r="2.5"/></g>
+      <g fill="#ff9ec4" opacity=".75"><ellipse cx="50" cy="156" rx="14" ry="9"/><ellipse cx="150" cy="156" rx="14" ry="9"/></g>
+      <path d="M93 147h14l-7 8zM100 155q-5 14-17 7M100 155q5 14 17 7" fill="none" stroke="#3b3163" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <button id="ask" type="button">다른 질문 보여줘</button>
+
+  <h2>놀이터에서 해 볼 것</h2>
+  <ul>
+    <li style="background:var(--lemon)"><span aria-hidden="true">🚶</span><b>지금 얼마나 붐벼?</b>서울 주요 장소의 실시간 혼잡도를 물어봐요.</li>
+    <li style="background:var(--pink)"><span aria-hidden="true">☕</span><b>근처에 뭐가 있어?</b>역 주변의 카페와 가게를 찾아봐요.</li>
+    <li style="background:var(--mint)"><span aria-hidden="true">🗺️</span><b>어디가 다를까?</b>동네끼리 비교해서 지도로 그려 봐요.</li>
+  </ul>
+
+  <footer>K-스킬은 <a href="https://github.com/NomaDamas/k-skill">NomaDamas/k-skill</a>에서 만든 스킬 모음이에요. 이 페이지는 연습용으로 만들었어요.</footer>
+</main>
+<div class="hill" style="left:-20vw"></div><div class="hill" style="right:-25vw"></div>
+<script>
+const qs=["“지금 강남역 얼마나 붐벼?”","“홍대입구역 근처 카페 찾아줘.”","“성수에 편집샵 어디 있어?”","“여의도한강공원 지금 여유로워?”","“명동은 지금 사람 많아?”"];
+let i=0;
+const bunny=document.getElementById('bunny');
+function next(){
+  document.getElementById('say').textContent=qs[i++%qs.length];
+  bunny.classList.remove('hop');void bunny.offsetWidth;bunny.classList.add('hop');
+}
+bunny.onclick=next;document.getElementById('ask').onclick=next;
+</script>
+</body>
+</html>
